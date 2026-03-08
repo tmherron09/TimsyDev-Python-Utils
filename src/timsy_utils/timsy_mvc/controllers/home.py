@@ -48,8 +48,8 @@ How to Use HomeController in Your Tkinter MVC Application:
    - Extend the controller for more complex user interactions.
 """
 
-from .timsy_mvc import HomeModel
-from .views.home import HomeView
+from ..models.home import HomeModel
+
 
 class HomeController:
     """

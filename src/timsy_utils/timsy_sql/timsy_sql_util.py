@@ -1,8 +1,10 @@
 import configparser
-from typing import List, Optional, Callable
-import pyodbc
-import pandas as pd
 import html
+from collections.abc import Callable
+
+import pandas as pd
+import pyodbc
+
 
 # --- PyODBC/Pandas-based SQL Utilities ---
 class TableInfo:
@@ -23,9 +25,9 @@ class TimsySqlUtil:
         self.server = self.config[self.config_section]['server']
         self.database = self.config[self.config_section]['database']
         self.trusted_connection = self.config[self.config_section]['trusted_connection']
-        self.conn: Optional[pyodbc.Connection] = None
+        self.conn: pyodbc.Connection | None = None
 
-    def open_connection(self, database: Optional[str] = None):
+    def open_connection(self, database: str | None = None):
         if database is not None:
             self.database = database
         self.conn = pyodbc.connect(
@@ -44,7 +46,7 @@ class TimsySqlUtil:
     def update_server(self, server: str):
         self.server = server
 
-    def execute_query(self, query_func: Callable, database: Optional[str] = None):
+    def execute_query(self, query_func: Callable, database: str | None = None):
         self.open_connection(database)
         try:
             result = query_func(self.conn)
@@ -54,11 +56,11 @@ class TimsySqlUtil:
 
     @staticmethod
     def read_sql_file(file_path: str) -> str:
-        with open(file_path, 'r') as file:
+        with open(file_path) as file:
             sql_query = file.read().strip()
         return sql_query
 
-    def read_sql_to_df(self, file_path: str, query_params: Optional[List] = None, database: Optional[str] = None) -> pd.DataFrame:
+    def read_sql_to_df(self, file_path: str, query_params: list | None = None, database: str | None = None) -> pd.DataFrame:
         sql_query = self.read_sql_file(file_path)
         conn = self.open_connection(database)
         try:
@@ -67,7 +69,7 @@ class TimsySqlUtil:
         finally:
             self.close_connection()
 
-    def get_all_tables(self, database: Optional[str] = None, store_table_info: bool = False, print_tables_info: bool = False, as_dict: bool = False):
+    def get_all_tables(self, database: str | None = None, store_table_info: bool = False, print_tables_info: bool = False, as_dict: bool = False):
         """
         Fetch all tables from sys.tables. Optionally store/print TableInfo objects, or return raw rows/dicts.
         """
@@ -173,18 +175,18 @@ class TimsySqlUtil:
         return result
 
     @staticmethod
-    def print_all_tables_info(all_tables_info: List['TableInfo']):
-        print(f"Printing Tables Info")
+    def print_all_tables_info(all_tables_info: list['TableInfo']):
+        print("Printing Tables Info")
         print(f"There are {len(all_tables_info)} tables.")
         for table in all_tables_info:
             print(table)
 
     @staticmethod
-    def print_rows(rows: List):
+    def print_rows(rows: list):
         for idx, row in enumerate(rows):
             print(idx, ":", row)
 
-    def execute_sql_file(self, file_path: str, database: Optional[str] = None):
+    def execute_sql_file(self, file_path: str, database: str | None = None):
         """
         Execute a SQL file, fetch all rows, commit, and return the result.
         """
@@ -202,7 +204,7 @@ class TimsySqlUtil:
         finally:
             self.close_connection()
 
-    def sql_file_to_df(self, file_path: str, database: Optional[str] = None) -> pd.DataFrame:
+    def sql_file_to_df(self, file_path: str, database: str | None = None) -> pd.DataFrame:
         """
         Reads a SQL file and loads the result into a DataFrame.
         """
@@ -224,7 +226,7 @@ def sanitize_params(params: dict) -> dict:
     sanitized_params = {k: html.escape(str(v)) for k, v in params.items()}
     return sanitized_params
 
-def read_sql_lparams(file_path: str, database: str = None, query_params: List = None) -> pd.DataFrame:
+def read_sql_lparams(file_path: str, database: str = None, query_params: list = None) -> pd.DataFrame:
     """
     Standalone function to read a SQL file and return a DataFrame, with error printing (from original utility_sql.py).
     """

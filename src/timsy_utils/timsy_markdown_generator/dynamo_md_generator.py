@@ -1,5 +1,6 @@
 import os
-from typing import List, Dict, Any, Optional
+from typing import Any
+
 
 class DynamoMarkdownGenerator:
     """
@@ -17,7 +18,7 @@ class DynamoMarkdownGenerator:
             counter += 1
         return file_path
 
-    def generate_markdown(self, item: Dict[str, Any]) -> str:
+    def generate_markdown(self, item: dict[str, Any]) -> str:
         """
         Generates markdown/HTML content for a given item (DynamoDB or SQL table dict).
         """
@@ -68,9 +69,9 @@ class DynamoMarkdownGenerator:
 {pattern_section}
 </div>
 """
-        template = f"""
+        template = """
 <div style=\"border: 1px solid #ddd; padding: 20px; border-radius: 5px; background-color: #f9f9f9; margin-bottom: 20px;\">
-<h2 style=\"font-family: Arial, sans-serif; color: #333;\">{{item_name}}</h2>
+<h2 style=\"font-family: Arial, sans-serif; color: #333;\">{item_name}</h2>
 <div style=\"border: 1px solid #ccc; padding: 15px; border-radius: 5px; background-color: #fff; margin-bottom: 20px;\">
 <table style=\"width: 100%; border-collapse: collapse; margin-top: 10px;\">
 <tr>
@@ -79,17 +80,17 @@ class DynamoMarkdownGenerator:
 <th style=\"border: 1px solid #ccc; padding: 8px; background-color: #f1f1f1; text-align: left;\">Description</th>
 <th style=\"border: 1px solid #ccc; padding: 8px; background-color: #f1f1f1; text-align: left;\">Pattern</th>
 </tr>
-{{table_rows}}
+{table_rows}
 </table>
 </div>
-{{details_sections}}
+{details_sections}
 </div>
 """
         return template.replace("{{item_name}}", str(item.get("item_name", item.get("table_name", "Unknown Item")))) \
                       .replace("{{table_rows}}", table_rows) \
                       .replace("{{details_sections}}", details_sections)
 
-    def write_markdown(self, item: Dict[str, Any], base_name: Optional[str] = None) -> str:
+    def write_markdown(self, item: dict[str, Any], base_name: str | None = None) -> str:
         """
         Writes the generated markdown to a file and returns the file path.
         """
@@ -101,7 +102,7 @@ class DynamoMarkdownGenerator:
             file.write(markdown_content)
         return file_path
 
-    def process_items(self, items: List[Dict[str, Any]]):
+    def process_items(self, items: list[dict[str, Any]]):
         """
         Processes a list of items and writes markdown files for each.
         """
@@ -109,7 +110,7 @@ class DynamoMarkdownGenerator:
             self.write_markdown(item)
 
     @staticmethod
-    def from_sql_table(table_name: str, columns: List[Dict[str, Any]], details: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    def from_sql_table(table_name: str, columns: list[dict[str, Any]], details: dict[str, Any] | None = None) -> dict[str, Any]:
         """
         Converts SQL table metadata to the item dict format expected by the generator.
         columns: List of dicts with keys: name, type, description, is_primary, etc.

@@ -1,6 +1,7 @@
+import sys
 import tkinter as tk
 from tkinter import ttk
-import sys
+
 
 # --- Helper Functions ---
 def load_theme(root, theme_file, apply_proc=None):

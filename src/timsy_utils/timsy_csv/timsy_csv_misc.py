@@ -1,15 +1,14 @@
 """ Csv File Service for CSV Comparison App """
-import os
-import csv
 import argparse
-
+import csv
+import os
 
 """ Globals """
 daily_folder_name = 'daily'
 accepted_extensions = ['csv']
 debug_mode = False
 
-test_add_quotes_input_path = 'daily\\2-11\members_20240212.csv'
+test_add_quotes_input_path = 'daily\\2-11\\members_20240212.csv'
 test_add_quotes_output_path = 'daily\\2-11\\test_add_quotes.csv'
 
 
@@ -27,7 +26,7 @@ class MissingDailyCsvFolderException(Exception):
 
 
 def check_for_daily_folder():
-    local_folders_lambda = set(map(lambda x: x.lower(), os.listdir()))
+    local_folders_lambda = set(map(lambda x: x.lower(), os.listdir()))  # noqa: F841 - TODO placeholder for lambda/comprehension comparison
     local_folders_lower = set([x.lower() for x in os.listdir()])
 
     if daily_folder_name in local_folders_lower:
@@ -116,7 +115,7 @@ if __name__ == '__main__':
         debug_print("Daily Folder Present: ", has_folder)
         dates_available = list_available_dates()
         debug_print(f'Available dates: {dates_available}')
-    except MissingDailyCsvFolderException as ex:
+    except MissingDailyCsvFolderException:
         raise
     get_csv_data(test_add_quotes_output_path)
     # csv_add_quotes(test_add_quotes_input_path, test_add_quotes_output_path)

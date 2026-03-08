@@ -1,9 +1,11 @@
 from __future__ import annotations
+
 from dataclasses import dataclass, field
 from datetime import datetime
-import dateutil.parser
 
+import dateutil.parser
 import JsonService
+
 
 @dataclass(init=True, unsafe_hash=True)
 class NoteModel:

@@ -1,10 +1,7 @@
 from multiprocessing import Queue
-from typing import TYPE_CHECKING
 
-from . import LoggingHandlerConfig, init_handler_configs, init_default_ipc_logger, getLogger
-
-if TYPE_CHECKING:
-    from . import LoggingProcessListener
+from .handler_config import LoggingHandlerConfig
+from .timsy_logger import getLogger, init_default_ipc_logger, init_handler_configs
 
 class LoggingBroadcaster:
     def __init__(self, log_queue: Queue, process_name: str = None, queue_handler: LoggingHandlerConfig = None):
@@ -20,7 +17,7 @@ class LoggingBroadcaster:
         self._logger = getLogger(process_name)
 
     @classmethod
-    def from_listener(cls, log_listener: 'LoggingProcessListener', process_name: str = None,
+    def from_listener(cls, log_listener, process_name: str = None,
                       queue_handler: LoggingHandlerConfig = None):
         return cls(log_listener.get_log_queue(), process_name=process_name, queue_handler=queue_handler)
 

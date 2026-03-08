@@ -1,18 +1,13 @@
 from datetime import datetime
 from multiprocessing import Process, Queue
-from typing import Union
 
-from . import (
-    LoggingHandlerConfig,
-    LoggingBroadcaster,
-    init_root_logger,
-    init_default_listener_logger,
-    getLogger
-)
+from .handler_config import LoggingHandlerConfig
+from .logging_broadcaster import LoggingBroadcaster
+from .timsy_logger import getLogger, init_default_listener_logger, init_root_logger
 
 
 class LoggingProcessListener:
-    def __init__(self, log_queue: Union[Queue, None] = None, start_at_init: bool = True):
+    def __init__(self, log_queue=None, start_at_init: bool = True):
         self.process = None
         self._log_queue: Queue = log_queue or Queue()
         if start_at_init:

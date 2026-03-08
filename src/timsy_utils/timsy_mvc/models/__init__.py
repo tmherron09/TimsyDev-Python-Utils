@@ -8,13 +8,10 @@ Usage:
     from timsy_mvc.models import HomeModel, AbstractModel
 """
 
-from .main import (
-    AbstractModel
-)
-
 from .home import (
     HomeModel,
 )
+from .main import AbstractModel
 
 __all__ = ["HomeModel", "AbstractModel"]
 

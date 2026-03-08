@@ -1,5 +1,6 @@
 import tkinter as tk
-from Table import Table
+
+from .Table import Table
 
 # Example data for tree mode
 tree_data = [

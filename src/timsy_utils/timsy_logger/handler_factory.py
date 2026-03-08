@@ -1,9 +1,9 @@
 import logging
 from multiprocessing import Queue
-from typing import Union
 
-from . import LoggingHandlerConfig, HandlerType, console_handler_factory, file_handler_factory, queue_handler_factory
-
+from .handler_config import LoggingHandlerConfig
+from .handler_type import HandlerType
+from .logging_misc import console_handler_factory, file_handler_factory, queue_handler_factory
 
 # TODO: Refactor into Functions to allow for explicit imports,
 #  for now easier to import as a whole while experimenting.
@@ -99,7 +99,7 @@ class HandlerFactory:
                                     config.use_info_filter)
 
     @staticmethod
-    def _queue(config: LoggingHandlerConfig, queue: Union[Queue, None] = None) -> logging.Handler:
+    def _queue(config: LoggingHandlerConfig, queue=None) -> logging.Handler:
         if not config.queue and not queue:
             raise ValueError('Queue is required for queue handler')
         elif queue:

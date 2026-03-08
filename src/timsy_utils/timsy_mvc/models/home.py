@@ -34,7 +34,8 @@ How to Use HomeModel in Your Tkinter MVC Application:
    - Extend HomeModel with additional fields and events as needed for your application.
 """
 
-from . import AbstractModel
+from .main import AbstractModel
+
 
 class HomeModel(AbstractModel):
     """
@@ -50,4 +51,3 @@ class HomeModel(AbstractModel):
 
     def get_state(self):
         return {'username': self._username}
-

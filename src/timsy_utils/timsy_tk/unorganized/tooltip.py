@@ -1,5 +1,6 @@
 import tkinter as tk
 
+
 class Tooltip:
     """
     Tooltip widget for Tkinter. Displays a tooltip on hover for a given widget.

@@ -41,9 +41,9 @@ How to Use the Entry Point in Your Tkinter MVC Application:
    - Use this file as the launching point for your application.
 """
 
-from timsy_mvc.models.main import AbstractModel
-from timsy_mvc.views.main import AbstractViewManager
-from timsy_mvc.controllers.main import AbstractController
+from .controllers.main import AbstractController
+from .models.main import AbstractModel
+from .views.main import AbstractViewManager
 
 
 def main():

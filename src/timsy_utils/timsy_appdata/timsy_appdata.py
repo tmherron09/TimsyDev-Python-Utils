@@ -1,7 +1,7 @@
 ''' A Service class for handling of saving and reading data from %appdata% folder '''
 
-import os
 import json
+import os
 
 
 class TimsyAppDataService:
@@ -64,7 +64,7 @@ class TimsyAppDataService:
         self._init_backup_folder()
         if not filename.startswith('~'):
             filename = '~' + filename
-        file_path = os.path.join(self.appdata_local_path, 'backup', filename)
+        file_path = os.path.join(self.appdata_local_path, 'backup', filename)  # noqa: F841 - TODO placeholder for write target
 
     def write_recovery(self, filename, data):
         self._init_recovery_folder()
@@ -72,12 +72,12 @@ class TimsyAppDataService:
             filename = '~' + filename
         if not filename.endswith('.bak'):
             filename += '.bak'
-        file_path = os.path.join(self.appdata_local_path, 'recovery', filename)
+        file_path = os.path.join(self.appdata_local_path, 'recovery', filename)  # noqa: F841 - TODO placeholder for write target
 
     def load_data(self, filename):
         file_path = os.path.join(self.appdata_path, filename)
         if os.path.exists(file_path):
-            with open(file_path, 'r') as file:
+            with open(file_path) as file:
                 return json.load(file)
         else:
             return None

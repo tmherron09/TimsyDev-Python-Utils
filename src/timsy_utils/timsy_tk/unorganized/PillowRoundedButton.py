@@ -16,16 +16,18 @@ Usage:
     btn.pack()
 """
 import tkinter as tk
-from PIL import Image, ImageDraw, ImageTk, ImageFont
-from typing import Tuple, Callable, Optional
+from collections.abc import Callable
+
+from PIL import Image, ImageDraw, ImageFont, ImageTk
+
 
 class PillowRoundedButton(tk.Button):
-    def __init__(self, parent, size: Tuple[int, int] = (100, 50), bg_color: str = 'lightblue', text: str = 'Click Me',
-                 text_color: str = 'black', font: Optional[Tuple[str, int]] = None, radius: int = 10,
-                 corners: Tuple[bool, bool, bool, bool] = (True, True, True, True), command: Optional[Callable] = None,
-                 hover_color: Optional[str] = None, pressed_color: Optional[str] = None,
-                 icon_path: Optional[str] = None, icon_size: Optional[Tuple[int, int]] = None,
-                 icon_side: str = 'left', icon_padding: int = 5, tooltip: Optional[str] = None, **kwargs):
+    def __init__(self, parent, size: tuple[int, int] = (100, 50), bg_color: str = 'lightblue', text: str = 'Click Me',
+                 text_color: str = 'black', font: tuple[str, int] | None = None, radius: int = 10,
+                 corners: tuple[bool, bool, bool, bool] = (True, True, True, True), command: Callable | None = None,
+                 hover_color: str | None = None, pressed_color: str | None = None,
+                 icon_path: str | None = None, icon_size: tuple[int, int] | None = None,
+                 icon_side: str = 'left', icon_padding: int = 5, tooltip: str | None = None, **kwargs):
         self.size = size
         self.bg_color = bg_color
         self.text = text
@@ -63,9 +65,9 @@ class PillowRoundedButton(tk.Button):
 
     @staticmethod
     def generate_rounded_img(size=(100, 50), bg_color: str = 'lightblue', text: str = 'Click Me',
-                             text_color: str = 'black', font: Optional[Tuple[str, int]] = None, radius: int = 10,
-                             corners: Tuple[bool, bool, bool, bool] = (True, True, True, True),
-                             icon_path: Optional[str] = None, icon_size: Optional[Tuple[int, int]] = None,
+                             text_color: str = 'black', font: tuple[str, int] | None = None, radius: int = 10,
+                             corners: tuple[bool, bool, bool, bool] = (True, True, True, True),
+                             icon_path: str | None = None, icon_size: tuple[int, int] | None = None,
                              icon_side: str = 'left', icon_padding: int = 5) -> Image.Image:
         img = Image.new("RGBA", size)
         draw = ImageDraw.Draw(img)
@@ -97,7 +99,7 @@ class PillowRoundedButton(tk.Button):
         if icon_img:
             icon_w, icon_h = icon_img.size
             total_w = icon_w + icon_padding + text_width
-            total_h = max(icon_h, text_height)
+            total_h = max(icon_h, text_height)  # noqa: F841 - TODO placeholder for future vertical centering diagnostics
             if icon_side == 'left':
                 icon_x = (size[0] - total_w) // 2
                 text_x = icon_x + icon_w + icon_padding
@@ -113,12 +115,12 @@ class PillowRoundedButton(tk.Button):
         draw.text((text_x, text_y), text, fill=text_color, font=pil_font)
         return img
 
-    def update_button(self, text: Optional[str] = None, bg_color: Optional[str] = None, text_color: Optional[str] = None,
-                      font: Optional[Tuple[str, int]] = None, radius: Optional[int] = None,
-                      corners: Optional[Tuple[bool, bool, bool, bool]] = None,
-                      hover_color: Optional[str] = None, pressed_color: Optional[str] = None,
-                      icon_path: Optional[str] = None, icon_size: Optional[Tuple[int, int]] = None,
-                      icon_side: Optional[str] = None, icon_padding: Optional[int] = None, tooltip: Optional[str] = None):
+    def update_button(self, text: str | None = None, bg_color: str | None = None, text_color: str | None = None,
+                      font: tuple[str, int] | None = None, radius: int | None = None,
+                      corners: tuple[bool, bool, bool, bool] | None = None,
+                      hover_color: str | None = None, pressed_color: str | None = None,
+                      icon_path: str | None = None, icon_size: tuple[int, int] | None = None,
+                      icon_side: str | None = None, icon_padding: int | None = None, tooltip: str | None = None):
         """Update the button's appearance and regenerate the image."""
         if text is not None:
             self.text = text

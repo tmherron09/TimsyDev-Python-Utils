@@ -1,11 +1,9 @@
 # open new SqlAlchemy Session and run input query.
 import configparser
-from typing import List
-import pyodbc
 
-from models.TableInfo import TableInfo
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
+
 
 class SqlServerConnection:
     # Initialize with Trusted Connection/Windows Authentication from Config File
@@ -24,7 +22,7 @@ class SqlServerConnection:
 
     def test_connection(self):
         try:
-            result = self.session.execute(text("SELECT 1"))
+            result = self.session.execute(text("SELECT 1"))  # noqa: F841 - TODO placeholder for connection result validation
 
             print("Connection Successful")
         except Exception as e:

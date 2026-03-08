@@ -2,16 +2,15 @@ import logging
 from datetime import datetime
 from multiprocessing import Queue
 
-from . import (
+from ._constants import get_logger_initialized, set_logger_initialized
+from .handler_config import LoggingHandlerConfig
+from .handler_factory import HandlerFactory
+from .handler_type import HandlerType
+from .logging_misc import (
     console_handler_factory,
     file_handler_factory,
-    get_logger_initialized,
-    HandlerFactory,
-    set_logger_initialized,
+    log_multiline,
     verify_log_folder,
-    LoggingHandlerConfig,
-    HandlerType,
-    log_multiline
 )
 
 logger = logging.getLogger()
@@ -112,7 +111,7 @@ def setup_logger():
     logger.addHandler(ch)
 
 
-def init_root_logger():
+def init_root_logger_opin():
     """ Opinionated Default Root Logger """
     # global TIMSY_LOGGER_INITIALIZED
     logger = logging.getLogger()

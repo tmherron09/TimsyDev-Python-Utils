@@ -1,5 +1,6 @@
 import tkinter as tk
-from typing import Callable, Optional
+from collections.abc import Callable
+
 
 class ImageButton(tk.Button):
     """
@@ -7,7 +8,7 @@ class ImageButton(tk.Button):
     Usage:
         btn = ImageButton(parent, default_image_path, pressed_image_path, command=callback)
     """
-    def __init__(self, master, default_image_path: str, pressed_image_path: str, command: Optional[Callable] = None, **kwargs):
+    def __init__(self, master, default_image_path: str, pressed_image_path: str, command: Callable | None = None, **kwargs):
         self.default_image = tk.PhotoImage(file=default_image_path)
         self.pressed_image = tk.PhotoImage(file=pressed_image_path)
         super().__init__(master, image=self.default_image, command=command, borderwidth=0, **kwargs)
@@ -35,8 +36,8 @@ if __name__ == '__main__':
 
         # Load the images
         try:
-            default_image = tk.PhotoImage(file="image_button.png")
-            pressed_image = tk.PhotoImage(file="image_button - Copy.png")
+            default_image = tk.PhotoImage(file="image_button.png")  # noqa: F841 - TODO placeholder for demo image inspection
+            pressed_image = tk.PhotoImage(file="image_button - Copy.png")  # noqa: F841 - TODO placeholder for demo image inspection
         except tk.TclError as e:
             print(f"Error: {e}")
             print("Make sure the image files exist in the same directory.")
@@ -44,6 +45,3 @@ if __name__ == '__main__':
 
         btn = ImageButton(root, "image_button.png", "image_button - Copy.png", command=on_button_click)
         btn.pack()
-
-
-

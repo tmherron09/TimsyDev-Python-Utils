@@ -1,9 +1,11 @@
-import pyodbc
-from dataclasses import dataclass, field, InitVar
-from timsy_config import Config
-import timsy_log
+from dataclasses import InitVar, dataclass, field
 
-logger = timsy_log.getLogger('SqlConn')
+import pyodbc
+
+from timsy_utils.timsy_config.config import Config
+from timsy_utils.timsy_logger import getLogger
+
+logger = getLogger('SqlConn')
 
 
 def precursor(func):

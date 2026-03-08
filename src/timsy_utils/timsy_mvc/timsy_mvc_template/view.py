@@ -7,6 +7,7 @@ Fill in your UI layout, widgets, and expose any needed methods for the controlle
 
 import tkinter as tk
 
+
 class ViewBase(tk.Frame):
     def __init__(self, master):
         super().__init__(master)

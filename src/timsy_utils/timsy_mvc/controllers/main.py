@@ -37,6 +37,7 @@ How to Use AbstractController in Your Tkinter MVC Application:
 
 from abc import ABC, abstractmethod
 
+
 class AbstractController(ABC):
     """
     Abstract base class for controllers in the MVC pattern.

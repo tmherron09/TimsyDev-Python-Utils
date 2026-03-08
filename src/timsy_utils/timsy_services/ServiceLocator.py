@@ -1,11 +1,13 @@
+from typing import Any
+
 from . import _default_factories
-from typing import Any, Callable, Dict
+
 
 class ServiceLocator:
     """
     A registry for application-wide services, supporting registration, retrieval, and default factories.
     """
-    _services: Dict[str, Any] = {}
+    _services: dict[str, Any] = {}
 
     @classmethod
     def register(cls, name: str, service: Any = None, force_replace: bool = False) -> None:

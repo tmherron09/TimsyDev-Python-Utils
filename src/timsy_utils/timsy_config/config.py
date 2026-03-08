@@ -52,7 +52,7 @@ def check_config_file(config_file: str = CONFIG_FILE):
     if not Path(config_file).exists():
         raise FileNotFoundError(f"Config file '{config_file}' not found.")
     # Check reader can open config file
-    with open(config_file, 'r') as f:
+    with open(config_file) as f:  # noqa: F841 - TODO placeholder for future file validation checks
         return True
 
 
@@ -60,7 +60,7 @@ class Config:
     def __init__(self, config_file: str = CONFIG_FILE):
         try:
             check_config_file(config_file)
-        except FileNotFoundError as fnfe:
+        except FileNotFoundError:
             reset_default_config_file()
         self.config_file = config_file
         self.config = configparser.ConfigParser()

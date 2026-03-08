@@ -1,10 +1,12 @@
 import configparser
-from typing import Sequence, List, Union, Callable, Literal
-from sqlalchemy import create_engine, text, Column, Integer, String, MetaData, Table
-from sqlalchemy.engine import CursorResult, Engine
-from sqlalchemy.orm import sessionmaker, Session, Query, declarative_base
-from sqlalchemy.schema import CreateTable
+from collections.abc import Callable, Sequence
+from typing import Literal
+
 import pandas as pd
+from sqlalchemy import Column, Integer, MetaData, String, Table, create_engine, text
+from sqlalchemy.engine import CursorResult, Engine
+from sqlalchemy.orm import Query, Session, declarative_base, sessionmaker
+from sqlalchemy.schema import CreateTable
 
 # Debug print flag and function
 _IS_DEBUG_PRINT = False
@@ -67,13 +69,13 @@ class TimsySqlAlchemyUtil:
 
     def run_sql_file(self, sql_file_path: str) -> CursorResult:
         def query_func(session):
-            with open(sql_file_path, 'r') as file:
+            with open(sql_file_path) as file:
                 sql_query = file.read()
             return session.execute(text(sql_query))
         return self.execute(query_func)
 
     def query_all_tables(self, schema: str = 'Production', table_name: str = 'Product') -> Sequence:
-        def query_func(session: Session) -> List:
+        def query_func(session: Session) -> list:
             metadata = MetaData(schema=schema)
             table_data: Table = Table(table_name, metadata, autoload_with=self.engine)
             _debug_print("|***********\tSys_tables\t***********|", table_data)

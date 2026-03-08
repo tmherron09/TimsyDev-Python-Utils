@@ -42,7 +42,7 @@ How to Use AbstractViewManager in Your Tkinter MVC Application:
 """
 
 from abc import ABC, abstractmethod
-from typing import Any
+
 
 class AbstractViewManager(ABC):
     """

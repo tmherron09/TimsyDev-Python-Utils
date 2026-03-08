@@ -1,7 +1,8 @@
 import logging
+import logging.handlers
 import os
 from multiprocessing import Queue
-import logging.handlers
+
 
 def verify_log_folder(func):
     """

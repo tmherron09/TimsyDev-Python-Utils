@@ -1,5 +1,6 @@
 from tkinter import ttk
 
+
 class PanedTableWidget(ttk.PanedWindow):
     """
     A table layout using nested PanedWindows and CellLeaf widgets for a grid-like appearance.

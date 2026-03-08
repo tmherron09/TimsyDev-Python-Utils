@@ -193,6 +193,12 @@ ipython_config.py
 .pdm-python
 .pdm-build/
 
+# uv
+#   uv.lock should be committed to version control for reproducible builds
+#   See: https://github.com/astral-sh/uv
+# DO NOT ignore uv.lock
+.python-version
+
 # PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
 __pypackages__/
 

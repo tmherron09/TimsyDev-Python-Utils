@@ -33,6 +33,7 @@ How to Use Root in Your Tkinter MVC Application:
 
 import tkinter as tk
 
+
 class Root(tk.Tk):
     """
     Reusable root window for Tkinter MVC applications.

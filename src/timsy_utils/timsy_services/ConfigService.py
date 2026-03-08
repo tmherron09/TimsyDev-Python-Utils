@@ -1,3 +1,4 @@
+from timsy_utils.timsy_config.config import Config
 
 
 class ConfigService:

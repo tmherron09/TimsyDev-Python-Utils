@@ -1,10 +1,9 @@
 import os
 from pathlib import Path
-from typing import Union
 
 
-def sql_read(file_path: Union[ str | Path]) -> str:
-    with open(file_path, 'r') as file:
+def sql_read(file_path: str | Path) -> str:
+    with open(file_path) as file:
         sql_query = file.read().strip()
     return sql_query
 
@@ -19,7 +18,7 @@ def get_cwd_scripts_path()-> Path:
         print(e)
         raise e
 
-def get_scripts(script_path: Union[Path | str | None] = None) -> list[Path]:
+def get_scripts(script_path: Path | str | None = None) -> list[Path]:
     if script_path is None:
         script_path = get_cwd_scripts_path()
     if isinstance(script_path, str):

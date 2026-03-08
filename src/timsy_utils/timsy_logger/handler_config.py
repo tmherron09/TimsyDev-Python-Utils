@@ -1,11 +1,12 @@
 import logging
 from multiprocessing import Queue
-from typing import Union
-from . import  HandlerType
+
+from .handler_type import HandlerType
+
 
 class LoggingHandlerConfig:
     def __init__(self, handler_type: HandlerType, log_level=logging.DEBUG, log_formatter=None, log_filter=None,
-                 use_info_filter=False, file_name='timsy_app.log', queue: Union[Queue, None] = None):
+                 use_info_filter=False, file_name='timsy_app.log', queue=None):
         self.handler_type = handler_type
         self.log_level = log_level
         self.log_formatter = log_formatter

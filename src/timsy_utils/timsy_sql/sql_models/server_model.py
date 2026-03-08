@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import List, Optional
+
 
 @dataclass
 class ServerModel:
@@ -8,9 +8,9 @@ class ServerModel:
     """
     server_name: str
     environment: str
-    common_names: List[str] = field(default_factory=list)
-    preferred_common_name: Optional[str] = None
-    notes: List['NoteModel'] = field(default_factory=list)
+    common_names: list[str] = field(default_factory=list)
+    preferred_common_name: str | None = None
+    notes: list['NoteModel'] = field(default_factory=list)
 
     def __post_init__(self):
         if self.common_names:

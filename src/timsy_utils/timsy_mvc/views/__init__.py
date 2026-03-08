@@ -9,16 +9,8 @@ Usage:
     from timsy_mvc.views import HomeView, Root, AbstractViewManager
 """
 
-from .main import (
-    AbstractViewManager
-)
-
-from .home import (
-    HomeView
-)
-
-from .root import (
-    Root
-)
+from .home import HomeView
+from .main import AbstractViewManager
+from .root import Root
 
 __all__ = ["HomeView", "Root", "AbstractViewManager"]

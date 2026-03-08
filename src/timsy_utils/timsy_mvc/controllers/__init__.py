@@ -8,13 +8,8 @@ Usage:
     from timsy_mvc.controllers import HomeController, AbstractController
 """
 
-from .main import (
-    AbstractController
-)
-
-from .home import (
-    HomeController
-)
+from .home import HomeController
+from .main import AbstractController
 
 __all__ = ["AbstractController", "HomeController"]
 

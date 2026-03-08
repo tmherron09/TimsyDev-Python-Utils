@@ -37,6 +37,7 @@ How to Use HomeView in Your Tkinter MVC Application:
 
 import tkinter as tk
 
+
 class HomeView(tk.Frame):
     """
     Example Home view for the MVC pattern.

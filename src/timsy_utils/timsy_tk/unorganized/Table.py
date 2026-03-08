@@ -1,7 +1,9 @@
-from tkinter import ttk
 import tkinter as tk
+from tkinter import ttk
+
 from .PanedTableWidget import PanedTableWidget
 from .TreeTable import TreeTable
+
 
 class Table(ttk.Frame):
     """

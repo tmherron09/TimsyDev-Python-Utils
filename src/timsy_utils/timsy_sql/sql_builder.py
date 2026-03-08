@@ -1,5 +1,5 @@
 from enum import Enum
-from typing import List, TypeVar
+from typing import TypeVar
 
 T = TypeVar('T')
 
@@ -36,7 +36,7 @@ class SqlWhereClause:
 
 
 class SqlStatement:
-    def __init__(self, source_identifier: str, database_name:str, schema_name: str, table_name: str, columns: str | List[str] = None):
+    def __init__(self, source_identifier: str, database_name:str, schema_name: str, table_name: str, columns: str | list[str] = None):
         if source_identifier is None and (database_name is None or schema_name is None or table_name is None):
             raise ValueError("Required source_identifier or all of the following: database_name, schema_name, "
                              "and table_name must be provided")
@@ -53,9 +53,9 @@ class SqlStatement:
         self.database_name: str = database_name
         self.schema_name: str = schema_name
         self.table_name: str = table_name
-        self.where_clause: List[SqlWhereClause] = None
-        self.group_by: List[str] = None
-        self.order_by: List[str] = None
+        self.where_clause: list[SqlWhereClause] = None
+        self.group_by: list[str] = None
+        self.order_by: list[str] = None
         self.order_direction: OrderByEnum = OrderByEnum.ASC
         self.top: int = None
 
@@ -67,7 +67,7 @@ class SqlStatement:
             self.where_clause = []
         self.where_clause.append(SqlWhereClause(column, value, operator))
 
-    def add_group_by(self, column: str | List[str]) -> None:
+    def add_group_by(self, column: str | list[str]) -> None:
         if self.group_by is None:
             self.group_by = []
         if isinstance(column, str):
@@ -76,7 +76,7 @@ class SqlStatement:
             self.group_by.extend(column)
 
 
-    def add_order_by(self, column: str | List[str]) -> None:
+    def add_order_by(self, column: str | list[str]) -> None:
         if self.order_by is None:
             self.order_by = []
         if isinstance(column, str):
@@ -112,7 +112,7 @@ class SqlStatement:
 
 
 
-def build_simple_sql_select_statement(columns: List[str], table_name: str, where_clause: str | List[str] = None, group_by: str | List[str] = None, order_by: str = None, order_direction: OrderByEnum = OrderByEnum.ASC, top: int = None) -> str:
+def build_simple_sql_select_statement(columns: list[str], table_name: str, where_clause: str | list[str] = None, group_by: str | list[str] = None, order_by: str = None, order_direction: OrderByEnum = OrderByEnum.ASC, top: int = None) -> str:
     """
     Build a simple SQL SELECT statement with the given columns, table name, where clause, order by, and limit.
     """

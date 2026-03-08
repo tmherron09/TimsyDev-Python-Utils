@@ -6,6 +6,6 @@ class QueryModel:
         return self.query
 
     def load_query_file(self, file_path):
-        with open(file_path, 'r') as file:
+        with open(file_path) as file:
             self.query = file.read().strip()
         return self.query

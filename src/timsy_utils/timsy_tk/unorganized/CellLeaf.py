@@ -1,5 +1,6 @@
 from tkinter import ttk
 
+
 class CellLeaf(ttk.Frame):
     """
     A single cell for use in PanedTableWidget, displaying a label.

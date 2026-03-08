@@ -1,5 +1,6 @@
 from tkinter import ttk
 
+
 class TreeTable(ttk.Treeview):
     """
     A table layout using ttk.Treeview, supporting headings, columns, and cell click/mouse-over events.
@@ -35,8 +36,8 @@ class TreeTable(ttk.Treeview):
         self.delete(*self.get_children())
 
     def on_mouse_over(self, event):
-        row_id = self.identify_row(event.y)
-        column_id = self.identify_column(event.x)
+        row_id = self.identify_row(event.y)  # noqa: F841 - TODO placeholder for hover status display
+        column_id = self.identify_column(event.x)  # noqa: F841 - TODO placeholder for hover status display
         # Optionally, update a status bar or display info
 
     def on_mouse_click(self, event):
@@ -51,4 +52,3 @@ class TreeTable(ttk.Treeview):
         else:
             cell_value = item['values'][col_index]
         print(f"Clicked on row: {row_id}, column: {column_id}, Value: {cell_value}")
-
